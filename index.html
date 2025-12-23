@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nadia Gómez | Portfolio DAM</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800&family=Comic+Neue:wght@700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #1b1b2f;
+  --card: #fff3e0;
+  --red: #ff3d3d;
+  --yellow: #ffd600;
+  --purple: #9c4fff;
+  --blue: #3dd5ff;
+  --text: #111;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  background-image: url("images/fondo (4).jpg");
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+  color: var(--text);
+  overflow-x: hidden;
+}
+
+
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: #000;
+  border-bottom: 5px solid var(--yellow);
+  padding: 1rem 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+.logo {
+  font-family: 'Comic Neue', cursive;
+  font-size: 1.4rem;
+  color: var(--yellow);
+}
+
+nav a {
+  margin-left: 2rem;
+  font-weight: 700;
+  color: #fff;
+  text-decoration: none;
+}
+
+
+
+section {
+  padding: 9rem 8% 6rem;
+}
+
+section h2 {
+  font-family: 'Comic Neue', cursive;
+  font-size: 2.5rem;
+  color: #fff;
+  background: linear-gradient(135deg, #ff3d3d, #ffd600);
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  margin-bottom: 3rem;
+  border: 5px solid #000;
+}
+
+
+
+#about {
+  position: relative;
+  min-height: 100vh;
+  background-image: url("images/fondo (3).jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  text-align: center;
+}
+
+#about::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  z-index: 0;
+}
+
+#about > * {
+  position: relative;
+  z-index: 1;
+}
+
+.carousel-container {
+  position: relative;
+}
+
+.carousel-wrapper {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding: 2rem 3rem;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.carousel-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.about-card {
+  width: 240px;
+  height: 260px;
+  background: linear-gradient(145deg, #fff3e0, #fff9f0);
+  border: 5px solid #000;
+  box-shadow: 12px 12px 0 #000;
+  padding: 1.2rem;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.2s ease;
+}
+
+.about-card:hover {
+  transform: translateY(-10px) rotate(-1deg);
+}
+
+.card-icon {
+  font-size: 2.5rem;
+  width: 60px;
+  height: 60px;
+  background: radial-gradient(circle, var(--yellow), #fff);
+  border: 4px solid #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 0.4rem;
+}
+
+.about-card h3 {
+  font-family: 'Comic Neue', cursive;
+  color: var(--red);
+  font-size: 1.2rem;
+  margin-bottom: 0.3rem;
+}
+
+.card-content {
+  margin-top: 0.5rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  overflow-y: auto;
+  padding-right: 4px;
+  flex: 1;
+  width: 100%;
+}
+
+.card-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.card-content::-webkit-scrollbar-thumb {
+  background: #ff3d3d;
+  border-radius: 3px;
+}
+
+.nav-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: linear-gradient(135deg, #ffd600, #ff3d3d);
+  border: 4px solid #000;
+  width: 45px;
+  height: 45px;
+  font-size: 1.5rem;
+  cursor: pointer;
+}
+
+.nav-btn:first-of-type { left: 0; }
+.nav-btn:last-of-type { right: 0; }
+
+
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+}
+
+.project-card {
+  background: linear-gradient(145deg, #fff3e0, #fff9f0);
+  border: 5px solid #000;
+  box-shadow: 12px 12px 0 #000;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+
+.project-card video,
+.project-card iframe,
+.project-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  border-bottom: 5px solid #000;
+  display: block;
+}
+
+.project-info {
+  padding: 2rem;
+  flex: 1;
+}
+
+.project-info h3 {
+  font-family: 'Comic Neue', cursive;
+  font-size: 1.8rem;
+  background: linear-gradient(135deg, #ffd600, #ff3d3d);
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 4px solid #000;
+  color: #fff;
+  margin-bottom: 2.5rem; 
+}
+
+.project-info h4 {
+  margin-top: 2.5rem;
+  margin-bottom: 1.5rem; 
+  font-weight: 800;
+  color: #ff3d3d;
+}
+
+.project-info p,
+.project-info ul,
+.blog-card p,
+.blog-card ul {
+  margin-bottom: 1.8rem;
+}
+
+.project-info li,
+.blog-card li {
+  margin-bottom: 0.8rem;
+  margin-left: 1.2rem;
+}
+
+
+
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 3rem;
+}
+
+.blog-card {
+  background: linear-gradient(145deg, #fff3e0, #fff9f0);
+  border: 5px solid #000;
+  box-shadow: 12px 12px 0 #000;
+  padding: 2.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.blog-card h3 {
+  font-family: 'Comic Neue', cursive;
+  background: linear-gradient(135deg, #9c4fff, #3dd5ff);
+  color: #fff;
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 3px solid #000;
+  margin: 1.5rem 0 2rem;
+}
+
+.blog-card img,
+.blog-card video {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border: 4px solid #000;
+  margin-bottom: 2rem;
+}
+
+
+
+#contact {
+  padding: 4rem 2rem;
+  background: #1f242b;
+  color: #fff;
+}
+
+#contact h2 {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: 2rem;
+  max-width: 1000px;
+  margin: auto;
+}
+
+.contact-info {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  background: linear-gradient(145deg, #fff3e0, #fff9f0);
+  color: #111;
+  padding: 1.5rem;
+  border: 5px solid #000;
+  box-shadow: 10px 10px 0 #000;
+  text-align: center;
+  transition: transform 0.2s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px) rotate(-1deg);
+}
+
+.card span {
+  font-size: 2rem;
+  width: 55px;
+  height: 55px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, var(--yellow), #fff);
+  border: 4px solid #000;
+  margin-bottom: 0.5rem;
+}
+
+.card h3 {
+  font-family: 'Comic Neue', cursive;
+  color: var(--red);
+  margin: 0.5rem 0;
+}
+
+.card a {
+  color: var(--purple);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.contact-form {
+  background: linear-gradient(145deg, #fff3e0, #fff9f0);
+  padding: 2rem;
+  border: 5px solid #000;
+  box-shadow: 12px 12px 0 #000;
+}
+
+.contact-form h3 {
+  font-family: 'Comic Neue', cursive;
+  color: var(--red);
+  margin-bottom: 1.5rem;
+  background: linear-gradient(135deg, #ffd600, #ff3d3d);
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border: 4px solid #000;
+}
+
+.contact-form form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+  padding: 0.8rem;
+  border: 4px solid #000;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+}
+
+.contact-form textarea {
+  resize: none;
+  height: 120px;
+}
+
+.contact-form button {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  font-weight: 800;
+  font-family: 'Comic Neue', cursive;
+  background: linear-gradient(135deg, #ffd600, #ff3d3d);
+  border: 4px solid #000;
+  cursor: pointer;
+  box-shadow: 6px 6px 0 #000;
+  transition: transform 0.2s ease;
+}
+
+.contact-form button:hover {
+  transform: translateY(-4px) rotate(-1deg);
+}
+
+
+
+footer {
+  padding: 2rem;
+  background: #000;
+  border-top: 5px solid var(--yellow);
+  color: #fff;
+  text-align: center;
+}
+
+
+
+@media (max-width: 768px) {
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+</style>
+
+
+</head>
+
+<body>
+
+
+<header>
+<div class="logo">Nadia Gómez · Portfolio</div>
+<nav>
+<a href="#about">About me</a>
+<a href="#projects">Projects</a>
+<a href="#blog">Blog</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<section id="about">
+<h2>About Me</h2>
+
+<div class="carousel-container">
+<button class="nav-btn" onclick="scrollCarousel(-260)">&#10094;</button>
+
+<div class="carousel-wrapper" id="carousel">
+
+<div class="about-card">
+  <div class="card-icon">👤</div>
+  <h3>About Me</h3>
+  <div class="card-content">
+    <p>
+      My name is Nadia Gómez and I am a student in the Advanced Vocational Training program in
+      Multi-platform Application Development. What motivated me to continue in this field is my
+      interest in web development and frontend, areas I particularly enjoy working in and where I have
+      developed stronger skills, mainly with HTML5, CSS3, and JavaScript.
+    </p>
+    <p>
+      I come from a technical background in Animal Health and Welfare, a sector not linked to IT. This
+      professional transition from scratch represents a distinctive value, demonstrating my capacity
+      for technical learning, adaptability to new technological environments, and commitment to
+      software development.
+    </p>
+    <p>
+      I am familiar with ERP environments, have basic experience with MySQL and MongoDB databases,
+      knowledge of Java and C#, and experience using Git and GitHub for version control and
+      collaborative work. Currently, I am looking to consolidate my profile as a junior web developer.
+    </p>
+  </div>
+</div>
+
+<div class="about-card">
+  <div class="card-icon">🚀</div>
+  <h3>Objective</h3>
+  <div class="card-content">
+    <p>
+      This space aims to document and share the projects, solutions, and knowledge developed during
+      my studies in the Advanced Vocational Training in Multi-platform Application Development (DAM).
+      It is important to note that this site is not a professional portfolio, but a personal and
+      educational repository, designed to centralize, organize, and preserve all the technical skills
+      acquired throughout the program.
+    </p>
+  </div>
+</div>
+
+<div class="about-card">
+<div class="card-icon">📍</div>
+<h3>Location</h3>
+<div class="card-content">
+<p>Currently in Tarragona, available for local or remote projects.</p>
+</div>
+</div>
+
+<div class="about-card">
+<div class="card-icon">📚</div>
+<h3>Academic Training</h3>
+<div class="card-content">
+<p><strong>Advanced Vocational Training in Multi-platform Application Development</strong><br>
+Institut Francesc Vidal i Barraquer | 2024 – Present</p>
+<p><strong>Higher Technician in Animal Health and Welfare</strong><br>
+Higher School of Animal Administration and Production - ESAPA PT 166 | Online/Distance Learning | Present</p>
+</div>
+</div>
+
+<div class="about-card">
+  <div class="card-icon">💻</div>
+  <h3>Hard Skills</h3>
+  <div class="card-content">
+    <ul>
+      <li><strong>Frontend and Web Development:</strong> Specialization in web development with strong skills in HTML5, CSS3, and JavaScript ES6+. Experience with modern frameworks such as React, Angular, and Vue to build responsive, modular interfaces optimized for UX/UI. Management and deployment of websites using CMS platforms like Joomla and WordPress, integrating hosting platforms such as Strato, ensuring cross-browser compatibility and performance.</li>
+      <li><strong>Backend and Object-Oriented Programming:</strong> Java, PHP, and C#. Development using Visual Studio Community, Visual Studio Code, and NetBeans, applying SOLID principles and good architecture practices to maintain scalable and maintainable code.</li>
+      <li><strong>Mobile Applications:</strong> Cross-platform development for Android and iOS, including multimedia integration, external APIs, and interactive functionalities.</li>
+      <li><strong>Databases:</strong> SQL and NoSQL (MySQL, Oracle, MongoDB, BDOO). Design, normalization, and optimization of databases ensuring integrity and performance.</li>
+      <li><strong>ERP/CRM Systems:</strong> OpenERP and similar platforms for automation and efficient business process management.</li>
+      <li><strong>Networking and Operating Systems:</strong> FTP, DHCP, DNS, HTTP, and email; administration in Windows and Linux (RedHat) environments, ensuring connectivity and security.</li>
+      <li><strong>Office Tools:</strong> Word, Excel, Access, PowerPoint, and OpenOffice, applying data analysis and task automation when necessary.</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<button class="nav-btn" onclick="scrollCarousel(260)">&#10095;</button>
+</div>
+
+<div class="carousel-dots">
+<div class="dot active"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+<div class="dot"></div>
+</div>
+</section>
+
+<section id="projects">
+<h2>Development Projects</h2>
+<div class="projects-grid">
+
+<div class="project-card">
+<iframe
+  src="https://www.youtube-nocookie.com/embed/cD-SKOozUfA"
+  title="Hobby Mania Manager - Demo"
+  loading="lazy"
+  referrerpolicy="strict-origin-when-cross-origin"
+  allow="accelerometer; encrypted-media; picture-in-picture"
+  allowfullscreen>
+</iframe>
+
+<div class="project-info">
+<h3>Hobby Mania Manager</h3>
+
+<p>This is a simple desktop application developed as part of the course: Interface Design.</p>
+<p>The project was created using Visual Studio 2022 and implemented with Windows Forms (.NET).</p>
+<h4>Description</h4>
+<ul>
+<p>The application simulates the basic operations of a traditional video rental store, offering a simple interface to:</p>
+<li>Explore and manage a movie catalog (each movie has only one copy available).</li>
+<li>Register new clients in the system.</li>
+<li>Rent and return movies to/from clients.</li>
+</ul>
+<h4>Functionalities</h4>
+<ul>
+<li>Display the catalog of movies available in the system.</li>
+<li>Manage the movie rental process to clients, verifying availability beforehand.</li>
+<li>Administer and maintain client data.</li>
+<li>Implement basic input validations and an intuitive, user-friendly interface.</li>
+</ul>
+<h4>Technologies and Environment</h4>
+<ul>
+  <li>Programming Language: C#</li>
+  <li>Framework: Windows Forms (.NET Framework)</li>
+  <li>IDE: Microsoft Visual Studio 2022</li>
+</ul>
+<h4>Context</h4>
+<p>
+  Project developed in the context of the Interface Design course, part of the Advanced Vocational
+  Training in Multi-platform Application Development, at Institut Francesc Vidal i Barraquer (Tarragona), 2025.
+</p>
+</div>
+</div>
+
+<div class="project-card">
+<img src="images/unity.jpg" alt="Tips Java">
+<div class="project-info">
+<h3>Unity Interactive App</h3>
+<p>
+  3D interactive game inspired by the classic Pac-Man dynamics, where the player moves through
+  the environment collecting objects. Each collision increments a score counter reflecting
+  the player's real-time progression.
+</p>
+
+<h4>Functionalities</h4>
+<ul>
+  <li>Start screen with interactive menu system.</li>
+  <li>Implementation of two separate scenes.</li>
+  <li>Main game mechanics fully functional, based on movement, collisions, and object collection.</li>
+  <li>User interface (UI/HUD) displaying relevant information, including the score counter.</li>
+</ul>
+
+<h4>Technologies and Environment</h4>
+<ul>
+  <li>Development Engine: Unity</li>
+  <li>Programming Language: C# (logic and behavior scripts)</li>
+  <li>IDE: Visual Studio Code</li>
+  <li>3D character modeling: Blender</li>
+</ul>
+
+<h4>Context</h4>
+<p>
+  Academic project developed for the Synthesis Project course, part of the Multi-platform
+  Application Development program, at Institut Francesc Vidal i Barraquer, Tarragona, 2025.
+</p>
+</div>
+</div>
+
+<div class="project-card">
+  <video autoplay muted loop src="videos/diving_center.mp4"></video>
+
+  <div class="project-info">
+    <h3>Diving Center Tarraco</h3>
+
+    <p>
+      Development of a corporate website for a diving center in Tarragona, created as a
+      collaborative project aiming to establish the structural and functional foundations
+      of the site, implementing the essential features of a professional digital presence.
+    </p>
+
+    <h4>Functionalities</h4>
+    <ul>
+      <li>Structuring and presentation of informative content of the center.</li>
+      <li>Integration of sections for courses, services, and activities.</li>
+      <li>Contact form for inquiries and information requests.</li>
+      <li>Responsive design adapted to various devices and screen resolutions.</li>
+    </ul>
+
+    <h4>Technologies and Environment</h4>
+    <ul>
+      <li>Markup and styling: HTML5 and CSS3</li>
+      <li>Interactivity and site behavior: JavaScript</li>
+      <li>Content management platform: STRATO</li>
+      <li>Development environment: Visual Studio Code</li>
+    </ul>
+
+    <h4>Context</h4>
+    <p>
+      Academic project developed collaboratively as part of the Markup Languages course,
+      aimed at applying web development fundamentals and designing a functional corporate website.
+      Tarragona · 2025
+    </p>
+  </div>
+</div>
+
+</section>
+
+<section id="blog">
+<h2>DAM Blog</h2>
+<div class="blog-grid">
+
+<div class="blog-card">
+<img src="images/COBOL.png" alt="COBOL">
+<h3>Why Learn COBOL</h3>
+<ul>
+<li>The environment is small: few specialized professionals exist.</li>
+<li>High labor demand: many large companies still rely on legacy COBOL systems, offering stable work opportunities.</li>
+<li>Strategic specialization: mastering a language with little competition allows access to critical and well-paid projects.</li>
+</ul>
+<h3>Some of the most common commands are:</h3>
+<ul>
+<li><strong>STRPDM</strong> – Opens the PDM development environment to manage programs, objects, and libraries.</li>
+<li><strong>WRKOBJ</strong> – Shows detailed information about an object within a library.</li>
+<li><strong>STRSQL</strong> – Opens the SQL menu to execute queries and manage databases.</li>
+<li><strong>STRDBG</strong> – Activates the debugger to analyze and fix program errors.</li>
+<li><strong>EDTLIBL</strong> – Allows modifying the search order of libraries used by the system.</li>
+<li><strong>CLRPFM LIB/FILE</strong> – Quickly clears all rows from a physical file.</li>
+</ul>
+</div>
+
+<div class="blog-card">
+<img src="images/IA.jpeg" alt="Artificial Intelligence">  
+<h3>Using AI</h3>
+<p>Generally, I avoid relying heavily on AI, as it cannot replace real learning and practice. What makes a difference is learning to craft good prompts: clear, concrete, and specific questions.</p>
+<p>AI works like a search engine that collects, organizes, and rewrites information, but it is not always completely reliable or accurate.</p>
+<p>In my experience, I use AI mainly in two situations:</p>
+<ul>
+<li>For small code tweaks, like adjusting syntax or improving partially working snippets.</li>
+<li>When I encounter a specific error I cannot solve myself, as a reference to research possible solutions.</li>
+</ul>
+<p>My recommendation is to use AI as a support tool, not as a substitute for learning.</p>
+</div>
+
+<div class="blog-card">
+<img src="images/tips-java.jpg" alt="Tips Java">
+<h3>Tips for Learning Java</h3>
+<p>During a year learning Java, I realized the key is mastering both programming logic and language syntax. Initially, I struggled to understand exercise statements, so I spent a lot of time studying tutorials and examples to learn how to implement solutions.</p>
+<p>Gradually, I started creating my own documentation, recording essential aspects such as:</p>
+<ul>
+<li>Declaration and use of variables and constants.</li>
+<li>Creation and instantiation of objects and classes.</li>
+<li>Functions and methods, syntax, and use cases.</li>
+<li>Differences between Java and other languages, including memory management, typing, and object orientation.</li>
+<li>Good programming practices like modularity, encapsulation, and code reuse.</li>
+</ul>
+<p>Some tips that helped me progress:</p>
+<ul>
+<li>Write code manually from the basics without relying only on copying examples.</li>
+<li>Do daily exercises and small practical projects to consolidate knowledge.</li>
+<li>Analyze reference examples and study official and open-source documentation.</li>
+</ul>
+</div>
+
+</div>
+<section id="contact">
+  <h2>Contact Me</h2>
+
+  <div class="contact-container">
+   
+    <div class="contact-info">
+      <div class="card">
+        <span>📍</span>
+        <h3>Location</h3>
+        <p>Tarragona, Spain</p>
+      </div>
+
+      <div class="card">
+        <span>📱</span>
+        <h3>Phone</h3>
+        <p>
+          <a href="tel:+34622224879">+34 622 224 879</a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span>📧</span>
+        <h3>Email</h3>
+        <p>
+          <a href="mailto:nadiagomezromero698@gmail.com">
+            nadiagomezromero698@gmail.com
+          </a>
+        </p>
+      </div>
+
+      <div class="card">
+        <span>💻</span>
+        <h3>GitHub</h3>
+        <p>
+          <a href="https://github.com/gomezromero-dev" target="_blank">
+            gomezromero-dev
+          </a>
+        </p>
+      </div>
+    </div>
+
+<div class="contact-form">
+  <h3>Send me a message</h3>
+  <form>
+    <input type="text" placeholder="Your name" required>
+    <input type="email" placeholder="Your email" required>
+    <textarea placeholder="Your message"></textarea>
+    <button type="submit">Send</button>
+  </form>
+</div>
+</div>
+</section>
+<script>
+
+function scrollCarousel(distance){
+  document.getElementById('carousel').scrollBy({left:distance,behavior:'smooth'});
+}
+
+const carousel=document.getElementById('carousel');
+const dots=document.querySelectorAll('.dot');
+
+carousel.addEventListener('scroll',()=>{
+  const index=Math.round(carousel.scrollLeft/260);
+  dots.forEach((dot,i)=>dot.classList.toggle('active',i===index));
+});
+
+</script>
+
+
+<footer>
+Portfolio - Nadia Alejandra Gómez Romero
+</footer>
+
+</body>
+</html>
